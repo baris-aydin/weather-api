@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Weather API Demo</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; }
+    .card { max-width: 700px; margin: auto; padding: 1.5rem; border: 1px solid #ddd; border-radius: 12px; }
+    label { display:block; margin:.5rem 0 .25rem; }
+    input, select { padding:.5rem; width:100%; }
+    button { margin-top: 1rem; padding:.6rem 1rem; }
+    pre { background:#f7f7f7; padding:1rem; border-radius:8px; overflow:auto; }
+    small { color:#777; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Weather API (FastAPI + Redis)</h2>
+    <form id="f">
+      <label for="city">City (e.g., Ottawa, ON)</label>
+      <input id="city" placeholder="Ottawa" value="Ottawa" required />
+      <label for="unit">Unit</label>
+      <select id="unit">
+        <option value="metric">metric (°C)</option>
+        <option value="us">us (°F)</option>
+      </select>
+      <button type="submit">Fetch</button>
+    </form>
+    <p><small>Endpoint: <code>/weather?city=&lt;city&gt;&amp;unit=&lt;metric|us&gt;</code></small></p>
+    <h3>Response</h3>
+    <pre id="out">{}</pre>
+  </div>
+  <script>
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const city = document.getElementById('city').value;
+      const unit = document.getElementById('unit').value;
+      const res = await fetch(`/weather?city=${encodeURIComponent(city)}&unit=${encodeURIComponent(unit)}`);
+      const text = await res.text();
+      document.getElementById('out').textContent = text;
+    });
+  </script>
+</body>
+</html>
